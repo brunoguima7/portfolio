@@ -17,7 +17,6 @@ const experiences = [
             "Controle, organização e análise de dados internos e operacionais, com foco na confiabilidade e disponibilidade das informações.",
             "Planejamento dos fluxos de implantação de novos serviços, da estruturação à entrada em operação, e evolução de sistemas internos e aplicações web em nuvem.",
             "Interface entre as necessidades da operação e as regras de negócio dos sistemas, identificando melhorias e oportunidades de automação.",
-            "Responsável pela organização da operação de levantamento de hidrômetros já instalados na obra de universalização do principal contrato.",
         ],
     },
     {
@@ -26,13 +25,12 @@ const experiences = [
             "Desenvolvimento de soluções de software sob medida para empresas, com foco em automação de processos e integração de sistemas.",
             "Atuação em todo o ciclo de desenvolvimento: levantamento de requisitos, arquitetura, implementação, implantação e evolução contínua das aplicações.",
             "Desenvolvimento com React, Next.js, TypeScript, Python, SQL e serviços em nuvem.",
-            "Participação no desenvolvimento de um sistema completo de vistorias, do banco de dados das solicitações, análises, orçamentos e documentos ao aplicativo mobile utilizado pelo técnico em campo.",
         ],
     },
     {
         role: "Técnico de TI", company: "Sabesp · Terceirizado", period: "jul. 2025 – jul. 2026",
         activities: [
-            "Desenvolvimento e manutenção de aplicações para as áreas operacionais, com destaque para o SNI, depois expandido como SSI, participando da lógica de negócio, do backend e da construção das interfaces.",
+            "Desenvolvimento e manutenção de aplicações para as áreas operacionais, participando da lógica de negócio, do backend e da construção das interfaces.",
             "Contribuição significativa na definição e no aprimoramento das regras de negócio dos sistemas internos, conectando as necessidades da operação ao funcionamento das aplicações.",
             "Desenvolvimento direto do frontend e de automações para extrair dados de sistemas terceiros, utilizando Python, Selenium e Pandas.",
             "Elaboração de relatórios operacionais, transformando dados em informações estruturadas para o acompanhamento das atividades e o apoio à tomada de decisões.",
