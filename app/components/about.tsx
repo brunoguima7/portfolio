@@ -3,13 +3,21 @@ import Image from "next/image"
 import Reveal from "./reveal"
 
 const areas = [
-    { title: "Desenvolvimento de sistemas", text: "Aplicações web e soluções B2B sob medida, conectando regras de negócio, interfaces e dados às necessidades de quem usa." },
+    { title: "Desenvolvimento de sistemas", text: "Aplicações web que conectam regras de negócio, interfaces e dados às necessidades de quem usa." },
     { title: "Automação e dados", text: "Automações para extrair informações de outros sistemas, reduzir tarefas manuais e apoiar as rotinas da operação." },
-    { title: "Desenvolvimento com IA", text: "Ferramentas e agentes de IA no dia a dia para planejar e construir soluções, a partir do entendimento de cada negócio." },
-    { title: "Implantação e processos", text: "Organização de fluxos operacionais e implantação de sistemas alinhados aos serviços e às regras de cada negócio." },
+    { title: "Desenvolvimento com IA", text: "Ferramentas e agentes de IA no dia a dia para planejar e construir soluções, a partir do entendimento de cada problema." },
+    { title: "Implantação e processos", text: "Organização de fluxos operacionais e implantação de sistemas alinhados às regras de negócio e à rotina de quem usa." },
 ]
 
 const experiences = [
+    {
+        role: "Desenvolvedor Full Stack e Cofundador", company: "Synora Smart Operations", period: "jul. 2026 – atual",
+        activities: [
+            "Desenvolvimento full stack de sistemas B2B sob medida, com foco em digitalização, automação de processos e integração de sistemas.",
+            "Atuação em todo o ciclo de desenvolvimento: levantamento de requisitos, arquitetura, implementação, implantação e evolução contínua das aplicações.",
+            "Desenvolvimento com React, Next.js, TypeScript, Python, SQL e serviços em nuvem.",
+        ],
+    },
     {
         role: "Analista de Implantação", company: "WCR Saneamento · Freelance", period: "ago. 2026 – out. 2026",
         activities: [
@@ -20,19 +28,12 @@ const experiences = [
         ],
     },
     {
-        role: "Cofundador", company: "Synora Smart Operations", period: "jul. 2026 – atual",
-        activities: [
-            "Desenvolvimento de soluções de software sob medida para empresas, com foco em automação de processos e integração de sistemas.",
-            "Atuação em todo o ciclo de desenvolvimento: levantamento de requisitos, arquitetura, implementação, implantação e evolução contínua das aplicações.",
-            "Desenvolvimento com React, Next.js, TypeScript, Python, SQL e serviços em nuvem.",
-        ],
-    },
-    {
         role: "Técnico de TI", company: "Sabesp · Terceirizado", period: "jul. 2025 – jul. 2026",
         activities: [
             "Desenvolvimento e manutenção de aplicações para as áreas operacionais, participando da lógica de negócio, do backend e da construção das interfaces.",
             "Contribuição significativa na definição e no aprimoramento das regras de negócio dos sistemas internos, conectando as necessidades da operação ao funcionamento das aplicações.",
             "Desenvolvimento direto do frontend e de automações para extrair dados de sistemas terceiros, utilizando Python, Selenium e Pandas.",
+            "Automação integral do processo operacional de troca de hidrômetros, reduzindo a necessidade de atividades manuais.",
             "Elaboração de relatórios operacionais, transformando dados em informações estruturadas para o acompanhamento das atividades e o apoio à tomada de decisões.",
             "Participação na gestão dos projetos, na proposição de melhorias e nos testes, com foco em usabilidade, inovação e segurança da informação.",
         ],
@@ -77,15 +78,15 @@ export function Hero() {
                 </div>
                 <p className="mb-6 hidden text-sm text-cyan-300 lg:block">Bruno Guimarães / Desenvolvedor Full Stack</p>
                 <h1 className="max-w-4xl text-4xl leading-tight tracking-tight md:text-5xl lg:text-6xl">Sistemas e automações para <span className="text-cyan-300">melhorar operações.</span></h1>
-                <p className="mt-7 max-w-2xl text-base leading-relaxed text-blue-100 md:text-lg">Conecto desenvolvimento de software, dados e visão de negócio para criar soluções que simplificam rotinas, automatizam processos e apoiam decisões.</p>
+                <p className="mt-7 max-w-2xl text-base leading-relaxed text-blue-100 md:text-lg">Conecto desenvolvimento de software, dados e visão de negócio para criar soluções que simplificam rotinas, automatizam processos e apoiam decisões. Trabalho com React, Next.js, Node.js e Python.</p>
                 <div className="mt-9 flex flex-wrap gap-4">
                     <Link href="#portfolio" className="button-gradient rounded-xl px-5 py-3 text-sm transition-transform duration-300 hover:scale-105">Conheça minha atuação →</Link>
-                    <Link href="/contact" className="rounded-xl border border-blue-400/50 px-5 py-3 text-sm transition hover:bg-blue-900/50">Entre em contato</Link>
+                    <a href="/Bruno_Guimaraes_Curriculo.pdf" download="Bruno_Guimaraes_Curriculo.pdf" className="rounded-xl border border-blue-400/50 px-5 py-3 text-sm transition hover:bg-blue-900/50">Baixar currículo ↓</a>
                 </div>
                 <div className="mt-7 flex flex-wrap gap-x-6 gap-y-3 text-sm text-blue-200">
                     <Link href="https://www.linkedin.com/in/bruno-guimaraes77/" target="_blank" rel="noopener noreferrer" className="hover:text-white">LinkedIn ↗</Link>
                     <Link href="https://github.com/brunoguima7" target="_blank" rel="noopener noreferrer" className="hover:text-white">GitHub ↗</Link>
-                    <a href="/Bruno_Guimaraes_Curriculo.pdf" download="Bruno_Guimaraes_Curriculo.pdf" className="hover:text-white">Baixar currículo ↓</a>
+                    <Link href="/contact" className="hover:text-white">Contato →</Link>
                 </div>
             </div>
             <div className="hidden lg:block">
@@ -208,20 +209,10 @@ export default function About() {
 export function ContactInvitation() {
     return (
         <section aria-labelledby="contact-title" className="mx-auto max-w-6xl px-6 py-20 md:px-10 md:py-28">
-            <p className="mb-4 text-sm text-cyan-300">Vamos conversar</p>
-            <h2 id="contact-title" className="max-w-3xl text-3xl leading-tight md:text-4xl">Sua equipe ou sua operação pode ser o próximo contexto do meu trabalho.</h2>
-            <div className="mt-10 grid gap-8 md:grid-cols-2">
-                <div className="border-t border-blue-400/30 pt-6">
-                    <h3 className="text-lg">Oportunidades profissionais</h3>
-                    <p className="mt-3 text-sm leading-relaxed text-blue-200">Para conversar sobre posições em desenvolvimento, automação e implantação de sistemas.</p>
-                    <Link href="/contact" className="mt-5 inline-block text-cyan-300 hover:text-white">Conversar sobre uma oportunidade →</Link>
-                </div>
-                <div className="border-t border-blue-400/30 pt-6">
-                    <h3 className="text-lg">Soluções para sua empresa</h3>
-                    <p className="mt-3 text-sm leading-relaxed text-blue-200">Para explorar como a Synora pode ajudar com software sob medida e automação de processos.</p>
-                    <Link href="/contact" className="mt-5 inline-block text-cyan-300 hover:text-white">Conversar sobre uma solução →</Link>
-                </div>
-            </div>
+            <p className="mb-4 text-sm text-cyan-300">Contato</p>
+            <h2 id="contact-title" className="max-w-3xl text-3xl leading-tight md:text-4xl">Vamos conversar sobre tecnologia, projetos e oportunidades.</h2>
+            <p className="mt-6 max-w-2xl leading-relaxed text-blue-200">Fico à disposição para falar sobre minha experiência, os projetos que você viu aqui e novos desafios em desenvolvimento, automação e inteligência artificial.</p>
+            <Link href="/contact" className="button-gradient mt-9 inline-block rounded-xl px-5 py-3 text-sm transition-transform duration-300 hover:scale-105">Entre em contato →</Link>
         </section>
     )
 }

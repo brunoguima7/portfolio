@@ -3,13 +3,13 @@ import Reveal from "./reveal"
 const featured = {
     title: "Um sistema completo para conduzir o processo de vistorias",
     summary: "Da solicitação ao encerramento: o sistema reúne em um único fluxo o registro da ocorrência, a vistoria em campo, a análise técnica, o orçamento, as aprovações e os documentos.",
-    scope: "Solução desenvolvida pela equipe Synora",
+    scope: "Desenvolvedor Full Stack · Synora",
     tags: ["Sistema de vistorias", "Banco de dados", "Aplicativo mobile", "Regras de negócio", "Software sob medida"],
     details: [
         { title: "Contexto", text: "As solicitações, análises, orçamentos e documentos eram controlados em planilhas separadas, enquanto a vistoria acontecia em campo. A solução precisava organizar as informações da equipe interna e também funcionar bem para o técnico durante a visita." },
         { title: "Solução", text: "Uma plataforma web para solicitações, análises, orçamentos e aprovações, com banco de dados próprio, e um aplicativo mobile para o técnico realizar a vistoria. As duas partes fazem parte do mesmo processo." },
         { title: "O que o sistema permite", text: "Acompanhar cada caso por etapa, com prazos, agendamentos e responsáveis, consultar o histórico, gerar relatórios, notas técnicas e orçamentos e exportar planilhas, reduzindo o preenchimento repetido de informações." },
-        { title: "Como foi construído", text: "A partir do processo real da empresa, do levantamento das regras de negócio à implantação. Esse trabalho representa a proposta da Synora: criar software sob medida e acompanhar sua construção até a entrega." },
+        { title: "Como foi construído", text: "Desenvolvi a plataforma de ponta a ponta, a partir do processo real da empresa: do levantamento das regras de negócio ao sistema web, ao banco de dados, ao aplicativo mobile e à implantação." },
     ],
 }
 

@@ -8,11 +8,6 @@ import Image from "next/image"
 import Reveal from "./reveal"
 import { FormData } from '@/lib/types'; // Importando do novo local centralizado
 
-const reasons = [
-  { title: "Oportunidades profissionais", text: "Posições em desenvolvimento, automação e implantação de sistemas. Conte sobre a vaga, a equipe e o projeto." },
-  { title: "Soluções para sua empresa", text: "Software sob medida e automação de processos com a Synora. Conte como a operação funciona hoje e o que precisa melhorar." },
-];
-
 const contacts = [
   { label: "E-mail", value: "devbrunoguimaraes@gmail.com", href: "mailto:devbrunoguimaraes@gmail.com" },
   { label: "Whatsapp", value: "+55 11 92000-2725", href: "https://wa.me/5511920002725" },
@@ -43,14 +38,14 @@ export default function Form() {
         <div>
           <p className="mb-3 text-sm text-cyan-300">Contato</p>
           <h1 className="text-3xl leading-tight md:text-5xl">Vamos conversar</h1>
-          <p className="mt-6 leading-relaxed text-blue-100">Tem uma vaga, um projeto ou um processo que poderia funcionar melhor? Me conte o contexto pelo formulário ou fale direto comigo pelos contatos abaixo.</p>
-          <div className="mt-10 space-y-6">
-            {reasons.map(({ title, text }) => (
-              <div key={title} className="border-t border-blue-400/30 pt-5">
-                <h2 className="text-lg">{title}</h2>
-                <p className="mt-2 text-sm leading-relaxed text-blue-200">{text}</p>
-              </div>
-            ))}
+          <p className="mt-6 leading-relaxed text-blue-100">Quer falar sobre tecnologia, um projeto ou uma oportunidade? Me escreva pelo formulário ou fale direto comigo pelos contatos abaixo.</p>
+          <div className="mt-10 border-t border-blue-400/30 pt-5">
+            <h2 className="text-lg">Antes de conversar</h2>
+            <p className="mt-2 text-sm leading-relaxed text-blue-200">Se quiser conhecer melhor minha trajetória, veja os projetos em que trabalhei ou baixe meu currículo.</p>
+            <div className="mt-4 flex flex-wrap gap-x-6 gap-y-3 text-sm text-cyan-300">
+              <Link href="/#portfolio" className="hover:text-white">Ver projetos →</Link>
+              <a href="/Bruno_Guimaraes_Curriculo.pdf" download="Bruno_Guimaraes_Curriculo.pdf" className="hover:text-white">Baixar currículo ↓</a>
+            </div>
           </div>
         </div>
 
@@ -106,7 +101,7 @@ export default function Form() {
               <textarea
                 id="message"
                 className="text-slate-400 rounded-md placeholder-slate-600 bg-slate-950 h-24 border-2 border-blue-900 focus:border-cyan-400 focus:outline-none p-3 transition"
-                placeholder="Conte sobre a oportunidade ou o que sua empresa precisa."
+                placeholder="Escreva sua mensagem."
                 {...register('message', { required: 'A mensagem não pode estar vazia' })}
               />
               {errors.message && <span className="text-red-500 text-sm mt-1">{errors.message.message}</span>}
