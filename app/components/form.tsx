@@ -5,6 +5,7 @@ import { sendEmail } from '@/utils';
 import toast from 'react-hot-toast';
 import Link from "next/link"
 import Image from "next/image"
+import Reveal from "./reveal"
 import { FormData } from '@/lib/types'; // Importando do novo local centralizado
 
 const reasons = [
@@ -128,15 +129,17 @@ export default function Form() {
       <section aria-labelledby="contacts-title" className="mt-16 md:mt-24">
         <h2 id="contacts-title" className="text-2xl">Contatos</h2>
         <ul className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {contacts.map(({ label, value, href, icon }) => (
-            <li key={label} className="border-t border-blue-400/30 pt-5">
-              <Link href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" className="group block">
-                <span className="flex h-6 items-center gap-3">
-                  {icon && <Image src={icon} width="24" height="24" alt="" unoptimized />}
-                  {label}
-                </span>
-                <span className="mt-3 block text-sm text-blue-200 transition group-hover:text-cyan-300">{value}</span>
-              </Link>
+          {contacts.map(({ label, value, href, icon }, index) => (
+            <li key={label}>
+                <Reveal delay={index * 0.08} className="border-t border-blue-400/30 pt-5">
+                  <Link href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" className="group block">
+                    <span className="flex h-6 items-center gap-3">
+                      {icon && <Image src={icon} width="24" height="24" alt="" unoptimized />}
+                      {label}
+                    </span>
+                    <span className="mt-3 block text-sm text-blue-200 transition group-hover:text-cyan-300">{value}</span>
+                  </Link>
+                </Reveal>
             </li>
           ))}
         </ul>

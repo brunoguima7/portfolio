@@ -1,5 +1,6 @@
 import Link from "next/link"
 import Image from "next/image"
+import Reveal from "./reveal"
 
 const areas = [
     { title: "Desenvolvimento de sistemas", text: "Aplicações web e soluções B2B sob medida, conectando regras de negócio, interfaces e dados às necessidades de quem usa." },
@@ -106,11 +107,11 @@ export function Services() {
                 <h2 id="services-title" className="text-3xl md:text-4xl">O que faço</h2>
                 <div className="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
                     {areas.map(({ title, text }, index) => (
-                        <div key={title} className="border-t border-blue-400/30 pt-6">
+                        <Reveal key={title} delay={index * 0.08} className="border-t border-blue-400/30 pt-6">
                             <span className="text-sm text-cyan-300">0{index + 1}</span>
                             <h3 className="mb-4 mt-5 text-xl">{title}</h3>
                             <p className="text-sm leading-relaxed text-blue-200">{text}</p>
-                        </div>
+                        </Reveal>
                     ))}
                 </div>
             </div>
@@ -136,20 +137,22 @@ export default function About() {
                     <h3 className="mb-10 text-center text-2xl md:text-3xl">Experiência Profissional</h3>
                     <div className="mx-auto max-w-4xl space-y-8">
                         {experiences.map(({ role, company, period, activities }) => (
-                            <article key={company} className="rounded-lg border border-blue-500/20 bg-gradient-to-r from-blue-950 to-blue-900 p-6 md:p-8">
-                                <div className="mb-5 flex flex-col justify-between gap-3 md:flex-row md:items-start">
-                                    <div>
-                                        <h4 className="text-xl text-blue-300">{role}</h4>
-                                        <p className="mt-2 text-sm text-blue-200">{company}</p>
+                            <Reveal key={company}>
+                                <article className="rounded-lg border border-blue-500/20 bg-gradient-to-r from-blue-950 to-blue-900 p-6 transition-colors duration-300 hover:border-blue-400/60 md:p-8">
+                                    <div className="mb-5 flex flex-col justify-between gap-3 md:flex-row md:items-start">
+                                        <div>
+                                            <h4 className="text-xl text-blue-300">{role}</h4>
+                                            <p className="mt-2 text-sm text-blue-200">{company}</p>
+                                        </div>
+                                        <span className="shrink-0 text-sm text-blue-300">{period}</span>
                                     </div>
-                                    <span className="shrink-0 text-sm text-blue-300">{period}</span>
-                                </div>
-                                <ul className="space-y-3 text-sm leading-relaxed text-blue-100 md:text-base">
-                                    {activities.map((activity) => (
-                                        <li key={activity} className="flex items-start gap-3"><span aria-hidden="true" className="text-cyan-300">→</span><span>{activity}</span></li>
-                                    ))}
-                                </ul>
-                            </article>
+                                    <ul className="space-y-3 text-sm leading-relaxed text-blue-100 md:text-base">
+                                        {activities.map((activity) => (
+                                            <li key={activity} className="flex items-start gap-3"><span aria-hidden="true" className="text-cyan-300">→</span><span>{activity}</span></li>
+                                        ))}
+                                    </ul>
+                                </article>
+                            </Reveal>
                         ))}
                     </div>
                 </div>
@@ -157,41 +160,45 @@ export default function About() {
                 <div className="mt-16 border-t border-blue-500/30 pt-16">
                     <h3 className="mb-10 text-center text-2xl md:text-3xl">Formação Acadêmica</h3>
                     <div className="mx-auto max-w-4xl space-y-8">
-                        <article className="rounded-lg border border-cyan-500/20 bg-gradient-to-r from-cyan-950 to-cyan-900 p-6 md:p-8">
-                            <div className="flex flex-col justify-between gap-3 md:flex-row">
-                                <div>
-                                    <h4 className="text-xl text-cyan-300">Pós-graduação em Fullstack Development</h4>
-                                    <p className="mt-2 text-sm text-cyan-200">FIAP · Concluída</p>
+                        <Reveal>
+                            <article className="rounded-lg border border-cyan-500/20 bg-gradient-to-r from-cyan-950 to-cyan-900 p-6 transition-colors duration-300 hover:border-cyan-400/60 md:p-8">
+                                <div className="flex flex-col justify-between gap-3 md:flex-row">
+                                    <div>
+                                        <h4 className="text-xl text-cyan-300">Pós-graduação em Fullstack Development</h4>
+                                        <p className="mt-2 text-sm text-cyan-200">FIAP · Concluída</p>
+                                    </div>
+                                    <span className="shrink-0 text-sm text-cyan-300">jul. 2025 – jul. 2026</span>
                                 </div>
-                                <span className="shrink-0 text-sm text-cyan-300">jul. 2025 – jul. 2026</span>
-                            </div>
-                            <p className="mt-5 text-sm leading-relaxed text-blue-100 md:text-base">Especialização em desenvolvimento full stack, com foco em arquitetura de software, padrões de projeto e construção de aplicações. Formação que aprofunda a integração entre frontend, backend e dados no desenvolvimento de sistemas.</p>
-                            <p className="mt-4 text-sm leading-relaxed text-cyan-200">Competências: TypeScript, React, Next.js, Node.js, Docker, SQL, UI/UX, inteligência artificial e segurança da informação.</p>
-                        </article>
-                        <article className="rounded-lg border border-cyan-500/20 bg-gradient-to-r from-cyan-950 to-cyan-900 p-6 md:p-8">
-                            <div className="flex flex-col justify-between gap-3 md:flex-row">
-                                <div>
-                                    <h4 className="text-xl text-cyan-300">Análise e Desenvolvimento de Sistemas</h4>
-                                    <p className="mt-2 text-sm text-cyan-200">Anhanguera Educacional · Tecnólogo</p>
+                                <p className="mt-5 text-sm leading-relaxed text-blue-100 md:text-base">Especialização em desenvolvimento full stack, com foco em arquitetura de software, padrões de projeto e construção de aplicações. Formação que aprofunda a integração entre frontend, backend e dados no desenvolvimento de sistemas.</p>
+                                <p className="mt-4 text-sm leading-relaxed text-cyan-200">Competências: TypeScript, React, Next.js, Node.js, Docker, SQL, UI/UX, inteligência artificial e segurança da informação.</p>
+                            </article>
+                        </Reveal>
+                        <Reveal>
+                            <article className="rounded-lg border border-cyan-500/20 bg-gradient-to-r from-cyan-950 to-cyan-900 p-6 transition-colors duration-300 hover:border-cyan-400/60 md:p-8">
+                                <div className="flex flex-col justify-between gap-3 md:flex-row">
+                                    <div>
+                                        <h4 className="text-xl text-cyan-300">Análise e Desenvolvimento de Sistemas</h4>
+                                        <p className="mt-2 text-sm text-cyan-200">Anhanguera Educacional · Tecnólogo</p>
+                                    </div>
+                                    <span className="shrink-0 text-sm text-cyan-300">fev. 2021 – jun. 2023</span>
                                 </div>
-                                <span className="shrink-0 text-sm text-cyan-300">fev. 2021 – jun. 2023</span>
-                            </div>
-                            <p className="mt-5 text-sm leading-relaxed text-blue-100 md:text-base">Formação em análise de sistemas, desenvolvimento de software e bancos de dados. Base técnica para compreender requisitos, estruturar a lógica das aplicações e desenvolver soluções alinhadas às necessidades do negócio.</p>
-                            <p className="mt-4 text-sm leading-relaxed text-cyan-200">Competências: MySQL, SQL, programação orientada a objetos e fundamentos do desenvolvimento web.</p>
-                        </article>
+                                <p className="mt-5 text-sm leading-relaxed text-blue-100 md:text-base">Formação em análise de sistemas, desenvolvimento de software e bancos de dados. Base técnica para compreender requisitos, estruturar a lógica das aplicações e desenvolver soluções alinhadas às necessidades do negócio.</p>
+                                <p className="mt-4 text-sm leading-relaxed text-cyan-200">Competências: MySQL, SQL, programação orientada a objetos e fundamentos do desenvolvimento web.</p>
+                            </article>
+                        </Reveal>
                     </div>
                 </div>
 
                 <div className="mt-16 border-t border-blue-500/30 pt-16">
                     <h3 className="mb-10 text-center text-2xl md:text-3xl">Tecnologias e Competências</h3>
                     <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-                        {skills.map(({ title, items }) => (
-                            <div key={title} className="rounded-xl border border-blue-400/20 bg-slate-950/40 p-6">
+                        {skills.map(({ title, items }, index) => (
+                            <Reveal key={title} delay={(index % 3) * 0.08} className="rounded-xl border border-blue-400/20 bg-slate-950/40 p-6 transition-colors duration-300 hover:border-blue-400/60">
                                 <h4 className="mb-5 text-lg text-cyan-300">{title}</h4>
                                 <ul className="list-inside list-disc space-y-3 text-sm text-blue-100 marker:text-cyan-400">
                                     {items.map((item) => <li key={item}>{item}</li>)}
                                 </ul>
-                            </div>
+                            </Reveal>
                         ))}
                     </div>
                     <p className="mt-6 text-sm text-blue-200"><span className="text-cyan-300">Idiomas:</span> Inglês intermediário</p>

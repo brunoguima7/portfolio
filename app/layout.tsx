@@ -2,6 +2,7 @@
 import './globals.css';
 import Navbar from './components/navbar';
 import Footer from './components/footer';
+import { MotionProvider } from './components/reveal';
 import type { Metadata } from 'next';
 import { Toaster } from 'react-hot-toast';
 import { JetBrains_Mono } from 'next/font/google';
@@ -22,11 +23,13 @@ export default function RootLayout({
     children: React.ReactNode;
 }) {
     return (
-        <html lang="pt-BR" className={`${jetBrains.className} !scroll-smooth`}>
+        <html lang="pt-BR" className={`${jetBrains.className} motion-safe:!scroll-smooth`}>
             <body className="flex min-h-dvh flex-col">
                 <Toaster position="top-right" />
-                <Navbar />
-                {children}
+                <MotionProvider>
+                    <Navbar />
+                    {children}
+                </MotionProvider>
                 <Footer />
             </body>
         </html>

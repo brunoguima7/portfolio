@@ -1,3 +1,5 @@
+import Reveal from "./reveal"
+
 const featured = {
     title: "Um sistema completo para conduzir o processo de vistorias",
     summary: "Da solicitação ao encerramento: o sistema reúne em um único fluxo o registro da ocorrência, a vistoria em campo, a análise técnica, o orçamento, as aprovações e os documentos.",
@@ -41,54 +43,58 @@ export default function ProfessionalWork() {
             <p className="mb-3 text-sm text-cyan-300">Experiência na prática</p>
             <h2 id="work-title" className="max-w-3xl text-3xl leading-tight md:text-4xl">O trabalho por trás das soluções</h2>
             <p className="mt-6 max-w-2xl leading-relaxed text-blue-200">Projetos e contextos em que apliquei desenvolvimento, automação e organização de processos — e como contribuí em cada um deles.</p>
-            <article className="mt-12 overflow-hidden rounded-2xl border border-blue-400/25 bg-slate-950/40">
-                <div className="border-b border-blue-400/20 bg-blue-950/40 p-6 md:p-9">
-                    <p className="text-xs text-cyan-300">01 / Projeto em destaque</p>
-                    <h3 className="mt-5 max-w-3xl text-2xl leading-snug md:text-3xl">{featured.title}</h3>
-                    <p className="mt-5 max-w-3xl leading-relaxed text-blue-100">{featured.summary}</p>
-                    <p className="mt-5 text-xs leading-relaxed text-blue-300">{featured.scope}</p>
-                    <ul className="mt-6 flex flex-wrap gap-2" aria-label="Áreas envolvidas">
-                        {featured.tags.map((tag) => <li key={tag} className="rounded-full border border-blue-400/30 px-3 py-1 text-xs leading-relaxed text-blue-100">{tag}</li>)}
-                    </ul>
-                </div>
-                <dl className="grid gap-x-10 gap-y-7 p-6 md:grid-cols-2 md:p-9">
-                    {featured.details.map(({ title, text }) => (
-                        <div key={title}>
-                            <dt className="text-sm text-cyan-200">{title}</dt>
-                            <dd className="mt-2 text-sm leading-relaxed text-blue-200">{text}</dd>
-                        </div>
-                    ))}
-                </dl>
-            </article>
+            <Reveal className="mt-12">
+                <article className="overflow-hidden rounded-2xl border border-blue-400/25 bg-slate-950/40 transition-colors duration-300 hover:border-blue-400/60">
+                    <div className="border-b border-blue-400/20 bg-blue-950/40 p-6 md:p-9">
+                        <p className="text-xs text-cyan-300">01 / Projeto em destaque</p>
+                        <h3 className="mt-5 max-w-3xl text-2xl leading-snug md:text-3xl">{featured.title}</h3>
+                        <p className="mt-5 max-w-3xl leading-relaxed text-blue-100">{featured.summary}</p>
+                        <p className="mt-5 text-xs leading-relaxed text-blue-300">{featured.scope}</p>
+                        <ul className="mt-6 flex flex-wrap gap-2" aria-label="Áreas envolvidas">
+                            {featured.tags.map((tag) => <li key={tag} className="rounded-full border border-blue-400/30 px-3 py-1 text-xs leading-relaxed text-blue-100">{tag}</li>)}
+                        </ul>
+                    </div>
+                    <dl className="grid gap-x-10 gap-y-7 p-6 md:grid-cols-2 md:p-9">
+                        {featured.details.map(({ title, text }) => (
+                            <div key={title}>
+                                <dt className="text-sm text-cyan-200">{title}</dt>
+                                <dd className="mt-2 text-sm leading-relaxed text-blue-200">{text}</dd>
+                            </div>
+                        ))}
+                    </dl>
+                </article>
+            </Reveal>
             <div className="mt-8 space-y-8">
                 {work.map(({ company, category, title, context, contribution, delivery, tags, scope, detailTitle }, index) => (
-                    <article key={company} className="overflow-hidden rounded-2xl border border-blue-400/25 bg-slate-950/40">
-                        <div className="grid lg:grid-cols-[1fr_1.5fr]">
-                            <div className="border-b border-blue-400/20 bg-blue-950/40 p-6 md:p-9 lg:border-b-0 lg:border-r">
-                                <p className="text-xs text-cyan-300">0{index + 2} / {category}</p>
-                                <p className="mt-7 text-sm text-blue-200">{company}</p>
-                                <h3 className="mt-3 text-2xl leading-snug">{title}</h3>
-                                <p className="mt-5 text-xs text-blue-300">{scope}</p>
-                                <ul className="mt-7 flex flex-wrap gap-2" aria-label="Áreas envolvidas">
-                                    {tags.map((tag) => <li key={tag} className="rounded-full border border-blue-400/30 px-3 py-1 text-xs leading-relaxed text-blue-100">{tag}</li>)}
-                                </ul>
+                    <Reveal key={company}>
+                        <article className="overflow-hidden rounded-2xl border border-blue-400/25 bg-slate-950/40 transition-colors duration-300 hover:border-blue-400/60">
+                            <div className="grid lg:grid-cols-[1fr_1.5fr]">
+                                <div className="border-b border-blue-400/20 bg-blue-950/40 p-6 md:p-9 lg:border-b-0 lg:border-r">
+                                    <p className="text-xs text-cyan-300">0{index + 2} / {category}</p>
+                                    <p className="mt-7 text-sm text-blue-200">{company}</p>
+                                    <h3 className="mt-3 text-2xl leading-snug">{title}</h3>
+                                    <p className="mt-5 text-xs text-blue-300">{scope}</p>
+                                    <ul className="mt-7 flex flex-wrap gap-2" aria-label="Áreas envolvidas">
+                                        {tags.map((tag) => <li key={tag} className="rounded-full border border-blue-400/30 px-3 py-1 text-xs leading-relaxed text-blue-100">{tag}</li>)}
+                                    </ul>
+                                </div>
+                                <dl className="space-y-6 p-6 md:p-9">
+                                    <div>
+                                        <dt className="text-sm text-cyan-200">Contexto</dt>
+                                        <dd className="mt-2 text-sm leading-relaxed text-blue-200">{context}</dd>
+                                    </div>
+                                    <div>
+                                        <dt className="text-sm text-cyan-200">Minha participação</dt>
+                                        <dd className="mt-2 text-sm leading-relaxed text-blue-200">{contribution}</dd>
+                                    </div>
+                                    <div>
+                                        <dt className="text-sm text-cyan-200">{detailTitle}</dt>
+                                        <dd className="mt-2 text-sm leading-relaxed text-blue-200">{delivery}</dd>
+                                    </div>
+                                </dl>
                             </div>
-                            <dl className="space-y-6 p-6 md:p-9">
-                                <div>
-                                    <dt className="text-sm text-cyan-200">Contexto</dt>
-                                    <dd className="mt-2 text-sm leading-relaxed text-blue-200">{context}</dd>
-                                </div>
-                                <div>
-                                    <dt className="text-sm text-cyan-200">Minha participação</dt>
-                                    <dd className="mt-2 text-sm leading-relaxed text-blue-200">{contribution}</dd>
-                                </div>
-                                <div>
-                                    <dt className="text-sm text-cyan-200">{detailTitle}</dt>
-                                    <dd className="mt-2 text-sm leading-relaxed text-blue-200">{delivery}</dd>
-                                </div>
-                            </dl>
-                        </div>
-                    </article>
+                        </article>
+                    </Reveal>
                 ))}
             </div>
         </section>
