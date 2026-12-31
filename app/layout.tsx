@@ -8,7 +8,7 @@ import { JetBrains_Mono } from 'next/font/google';
 
 export const metadata: Metadata = {
     title: 'Bruno Guimarães | Desenvolvedor Full Stack',
-    description: "Desenvolvedor Full Stack, Analista de Implantação na WCR Saneamento e cofundador da Synora. Conheça minha experiência com React, Python, SQL e automação de processos."
+    description: "Desenvolvedor Full Stack e cofundador da Synora. Conheça minha experiência com React, Python, SQL e automação de processos."
 };
 
 const jetBrains = JetBrains_Mono({

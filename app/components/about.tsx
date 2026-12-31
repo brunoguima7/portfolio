@@ -2,8 +2,9 @@ import Link from "next/link"
 import Image from "next/image"
 
 const areas = [
-    { title: "Desenvolvimento de sistemas", text: "Aplicações web e soluções sob medida, conectando regras de negócio, interfaces e dados às necessidades de quem usa." },
+    { title: "Desenvolvimento de sistemas", text: "Aplicações web e soluções B2B sob medida, conectando regras de negócio, interfaces e dados às necessidades de quem usa." },
     { title: "Automação e dados", text: "Automações para extrair informações de outros sistemas, reduzir tarefas manuais e apoiar as rotinas da operação." },
+    { title: "Desenvolvimento com IA", text: "Ferramentas e agentes de IA no dia a dia para planejar, construir e revisar soluções, a partir do entendimento de cada negócio." },
     { title: "Implantação e processos", text: "Organização de fluxos operacionais e implantação de sistemas alinhados aos serviços e às regras de cada negócio." },
 ]
 
@@ -24,13 +25,13 @@ const experiences = [
             "Desenvolvimento de soluções de software sob medida para empresas, com foco em automação de processos e integração de sistemas.",
             "Atuação em todo o ciclo de desenvolvimento: levantamento de requisitos, arquitetura, implementação, implantação e evolução contínua das aplicações.",
             "Desenvolvimento com React, Next.js, TypeScript, Python, SQL e serviços em nuvem.",
-            "Participação na entrega de um sistema completo de vistorias, do banco de dados das solicitações e análises ao aplicativo mobile utilizado pelo técnico em campo.",
+            "Participação no desenvolvimento de um sistema completo de vistorias, do banco de dados das solicitações, análises, orçamentos e documentos ao aplicativo mobile utilizado pelo técnico em campo.",
         ],
     },
     {
         role: "Técnico de TI", company: "Sabesp · Terceirizado", period: "jul. 2025 – jul. 2026",
         activities: [
-            "Desenvolvimento e manutenção de aplicações para as áreas operacionais, participando da lógica de negócio, do backend e da construção das interfaces.",
+            "Desenvolvimento e manutenção de aplicações para as áreas operacionais, com destaque para o SNI, depois expandido como SSI, participando da lógica de negócio, do backend e da construção das interfaces.",
             "Contribuição significativa na definição e no aprimoramento das regras de negócio dos sistemas internos, conectando as necessidades da operação ao funcionamento das aplicações.",
             "Desenvolvimento direto do frontend e de automações para extrair dados de sistemas terceiros, utilizando Python, Selenium e Pandas.",
             "Elaboração de relatórios operacionais, transformando dados em informações estruturadas para o acompanhamento das atividades e o apoio à tomada de decisões.",
@@ -59,7 +60,8 @@ const skills = [
     { title: "Frontend", items: ["React.js", "Next.js", "JavaScript", "TypeScript", "HTML5 e CSS3", "Tailwind CSS", "Design responsivo", "UI/UX"] },
     { title: "Backend e bancos de dados", items: ["Node.js", "Express.js", "APIs REST e integração de sistemas", "SQL", "MySQL", "Programação orientada a objetos (POO)"] },
     { title: "Automação e análise de dados", items: ["Python", "Selenium", "Pandas", "Extração de dados e web scraping", "Automação de processos", "Análise de dados", "Microsoft Excel", "Power BI"] },
-    { title: "Ferramentas e tecnologia", items: ["Git", "GitHub", "Docker", "Figma", "Serviços em nuvem", "Inteligência artificial", "Segurança da informação"] },
+    { title: "IA no desenvolvimento", items: ["Engenharia de prompts", "Agentes de IA para desenvolvimento", "Revisão de código com IA", "Automação de tarefas com IA"] },
+    { title: "Ferramentas e tecnologia", items: ["Git", "GitHub", "Docker", "Figma", "Serviços em nuvem", "Segurança da informação"] },
     { title: "Processos e negócios", items: ["Implantação de software", "Administração de sistemas", "Análise de negócios", "Melhoria de processos", "Gestão de projetos", "Atendimento ao cliente", "Inglês"] },
 ]
 export function Hero() {
@@ -102,7 +104,7 @@ export function Services() {
             <div className="mx-auto max-w-6xl px-6 py-16 md:px-10 md:py-20">
                 <p className="mb-3 text-sm text-cyan-300">Áreas de atuação</p>
                 <h2 id="services-title" className="text-3xl md:text-4xl">O que faço</h2>
-                <div className="mt-10 grid gap-8 md:grid-cols-3">
+                <div className="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
                     {areas.map(({ title, text }, index) => (
                         <div key={title} className="border-t border-blue-400/30 pt-6">
                             <span className="text-sm text-cyan-300">0{index + 1}</span>
