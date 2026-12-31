@@ -41,7 +41,7 @@ export default function ProfessionalWork() {
             <p className="mb-3 text-sm text-cyan-300">Experiência na prática</p>
             <h2 id="work-title" className="max-w-3xl text-3xl leading-tight md:text-4xl">O trabalho por trás das soluções</h2>
             <p className="mt-6 max-w-2xl leading-relaxed text-blue-200">Projetos e contextos em que apliquei desenvolvimento, automação e organização de processos — e como contribuí em cada um deles.</p>
-            <article className="mt-12 overflow-hidden rounded-2xl border border-cyan-300/40 bg-slate-950/40">
+            <article className="mt-12 overflow-hidden rounded-2xl border border-blue-400/25 bg-slate-950/40">
                 <div className="border-b border-blue-400/20 bg-blue-950/40 p-6 md:p-9">
                     <p className="text-xs text-cyan-300">01 / Projeto em destaque</p>
                     <h3 className="mt-5 max-w-3xl text-2xl leading-snug md:text-3xl">{featured.title}</h3>
