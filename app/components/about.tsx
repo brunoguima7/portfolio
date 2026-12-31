@@ -81,7 +81,7 @@ export function Hero() {
                 <h1 className="max-w-4xl text-4xl leading-tight tracking-tight md:text-5xl lg:text-6xl">Sistemas e automações para <span className="text-cyan-300">melhorar operações.</span></h1>
                 <p className="mt-7 max-w-2xl text-base leading-relaxed text-blue-100 md:text-lg">Conecto desenvolvimento de software, dados e visão de negócio para criar soluções que simplificam rotinas, automatizam processos e apoiam decisões.</p>
                 <div className="mt-9 flex flex-wrap gap-4">
-                    <Link href="#portfolio" className="rounded-xl bg-cyan-300 px-5 py-3 text-sm text-slate-950 transition hover:bg-cyan-200">Conheça minha atuação →</Link>
+                    <Link href="#portfolio" className="button-gradient rounded-xl px-5 py-3 text-sm transition-transform duration-300 hover:scale-105">Conheça minha atuação →</Link>
                     <Link href="/contact" className="rounded-xl border border-blue-400/50 px-5 py-3 text-sm transition hover:bg-blue-900/50">Entre em contato</Link>
                 </div>
                 <div className="mt-7 flex flex-wrap gap-x-6 gap-y-3 text-sm text-blue-200">

@@ -116,7 +116,7 @@ export default function Form() {
             <div className="flex justify-center pt-2">
               <button
                 disabled={isSubmitting}
-                className="hover:bg-blue-900 disabled:opacity-50 disabled:cursor-not-allowed rounded-lg w-full py-2 text-center text-lg bg-[#45C0F6] shadow-lg transition"
+                className="button-gradient disabled:opacity-50 disabled:cursor-not-allowed rounded-lg w-full py-2 text-center text-lg"
                 type="submit"
               >
                 {isSubmitting ? 'Enviando...' : 'Enviar Mensagem'}
