@@ -4,7 +4,7 @@ import Image from "next/image"
 const areas = [
     { title: "Desenvolvimento de sistemas", text: "Aplicações web e soluções B2B sob medida, conectando regras de negócio, interfaces e dados às necessidades de quem usa." },
     { title: "Automação e dados", text: "Automações para extrair informações de outros sistemas, reduzir tarefas manuais e apoiar as rotinas da operação." },
-    { title: "Desenvolvimento com IA", text: "Ferramentas e agentes de IA no dia a dia para planejar, construir e revisar soluções, a partir do entendimento de cada negócio." },
+    { title: "Desenvolvimento com IA", text: "Ferramentas e agentes de IA no dia a dia para planejar e construir soluções, a partir do entendimento de cada negócio." },
     { title: "Implantação e processos", text: "Organização de fluxos operacionais e implantação de sistemas alinhados aos serviços e às regras de cada negócio." },
 ]
 
@@ -58,11 +58,11 @@ const experiences = [
 
 const skills = [
     { title: "Frontend", items: ["React.js", "Next.js", "JavaScript", "TypeScript", "HTML5 e CSS3", "Tailwind CSS", "Design responsivo", "UI/UX"] },
-    { title: "Backend e bancos de dados", items: ["Node.js", "Express.js", "APIs REST e integração de sistemas", "SQL", "MySQL", "Programação orientada a objetos (POO)"] },
+    { title: "Backend e bancos de dados", items: ["Node.js", "Express.js", "APIs REST e integração de sistemas", "SQL", "MySQL"] },
     { title: "Automação e análise de dados", items: ["Python", "Selenium", "Pandas", "Extração de dados e web scraping", "Automação de processos", "Análise de dados", "Microsoft Excel", "Power BI"] },
-    { title: "IA no desenvolvimento", items: ["Engenharia de prompts", "Agentes de IA para desenvolvimento", "Revisão de código com IA", "Automação de tarefas com IA"] },
+    { title: "IA no desenvolvimento", items: ["Engenharia de prompts", "Agentes de IA para desenvolvimento", "Integração de IA em sistemas"] },
     { title: "Ferramentas e tecnologia", items: ["Git", "GitHub", "Docker", "Figma", "Serviços em nuvem", "Segurança da informação"] },
-    { title: "Processos e negócios", items: ["Implantação de software", "Administração de sistemas", "Análise de negócios", "Melhoria de processos", "Gestão de projetos", "Atendimento ao cliente", "Inglês"] },
+    { title: "Processos e negócios", items: ["Implantação de software", "Administração de sistemas", "Melhoria de processos", "Gestão de projetos", "Desenvolvimento lado a lado com o cliente"] },
 ]
 export function Hero() {
     return (
@@ -194,6 +194,7 @@ export default function About() {
                             </div>
                         ))}
                     </div>
+                    <p className="mt-6 text-sm text-blue-200"><span className="text-cyan-300">Idiomas:</span> Inglês intermediário</p>
                 </div>
             </div>
         </section>
