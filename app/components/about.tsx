@@ -66,7 +66,7 @@ const skills = [
 ]
 export function Hero() {
     return (
-        <section className="mx-auto grid max-w-6xl items-center gap-12 px-6 pb-20 pt-32 md:px-10 md:pb-28 md:pt-44 lg:grid-cols-[1fr_280px]">
+        <section data-scene="inicio" className="mx-auto grid max-w-6xl items-center gap-12 px-6 pb-20 pt-32 md:px-10 md:pb-28 md:pt-44 lg:grid-cols-[1fr_280px]">
             <div>
                 <div className="intro-item mb-8 flex items-center gap-4 lg:hidden">
                     <Image className="h-24 w-24 shrink-0 rounded-full border-2 border-cyan-300/60 object-cover object-center p-1" src="/images/pfp.jpg" width={96} height={96} alt="Bruno Guimarães" priority unoptimized />
@@ -100,7 +100,7 @@ export function Hero() {
 
 export function Services() {
     return (
-        <section id="atuacao" aria-labelledby="services-title" className="scroll-mt-24 border-y border-blue-400/20 bg-black/20">
+        <section id="atuacao" data-scene="atuacao" aria-labelledby="services-title" className="scroll-mt-24 border-y border-blue-400/20 bg-gradient-to-br from-black/30 to-black/10">
             <div className="mx-auto max-w-6xl px-6 py-16 md:px-10 md:py-20">
                 <p className="mb-3 text-sm text-cyan-300">Áreas de atuação</p>
                 <h2 id="services-title" className="text-3xl md:text-4xl">O que faço</h2>
@@ -120,7 +120,7 @@ export function Services() {
 
 export default function About() {
     return (
-        <section id="about" aria-labelledby="about-title" className="scroll-mt-24 border-t border-blue-400/20 bg-black/20">
+        <section id="about" data-scene="sobre" aria-labelledby="about-title" className="scroll-mt-24 border-t border-blue-400/20 bg-gradient-to-b from-black/30 to-black/10">
             <div className="mx-auto max-w-6xl px-6 py-16 md:px-10 md:py-24">
                 <p className="mb-3 text-sm text-cyan-300">Sobre mim</p>
                 <h2 id="about-title" className="text-3xl md:text-4xl">Tecnologia com visão de negócio</h2>
@@ -208,7 +208,7 @@ export default function About() {
 }
 export function ContactInvitation() {
     return (
-        <section aria-labelledby="contact-title" className="mx-auto max-w-6xl px-6 py-20 md:px-10 md:py-28">
+        <section data-scene="contato" aria-labelledby="contact-title" className="mx-auto max-w-6xl px-6 py-20 md:px-10 md:py-28">
             <p className="mb-4 text-sm text-cyan-300">Contato</p>
             <h2 id="contact-title" className="max-w-3xl text-3xl leading-tight md:text-4xl">Vamos conversar sobre tecnologia, projetos e oportunidades.</h2>
             <p className="mt-6 max-w-2xl leading-relaxed text-blue-200">Fico à disposição para falar sobre minha experiência, os projetos que você viu aqui e novos desafios em desenvolvimento, automação e inteligência artificial.</p>

@@ -39,7 +39,7 @@ const work = [
 ]
 export default function ProfessionalWork() {
     return (
-        <section id="portfolio" aria-labelledby="work-title" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-16 md:px-10 md:py-24">
+        <section id="portfolio" data-scene="experiencia" aria-labelledby="work-title" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-16 md:px-10 md:py-24">
             <p className="mb-3 text-sm text-cyan-300">Experiência na prática</p>
             <h2 id="work-title" className="max-w-3xl text-3xl leading-tight md:text-4xl">O trabalho por trás das soluções</h2>
             <p className="mt-6 max-w-2xl leading-relaxed text-blue-200">Projetos e contextos em que apliquei desenvolvimento, automação e organização de processos — e como contribuí em cada um deles.</p>

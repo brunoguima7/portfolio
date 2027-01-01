@@ -1,29 +1,28 @@
 "use client"
 
 import { useEffect, useRef } from "react"
+import { createScene, END, FORMED, LAND, REVEAL, TRACE, TRACED } from "./intro-scene"
 
 // Logotipo em vetor, no mesmo enquadramento do favicon usado na barra (157 x 157).
 const SIZE = 157
+// Quantas luzes desenham cada uma das duas peças.
+const SEGMENTS = 7
 const pieces = [
     "M41 74.1V28.7H87.4A28.5 28.5 0 0 1 87.4 85.8H74.8L67.1 69.1H87A11 11 0 0 0 87 47.1H59.1V74.1Z",
-    "M41 81.5H59.1V109.6H86.5A11 11 0 0 0 96.9 92.9Q105.5 90.6 112.2 84.8A28.5 28.5 0 0 1 87.4 127.6H41Z",
+    "M41 81.5V127.6H87.4A28.5 28.5 0 0 0 112.2 84.8Q105.5 90.6 96.9 92.9A11 11 0 0 1 86.5 109.6H59.1V81.5Z",
 ]
-
-// Faixas de luz no mesmo degradê dos botões: azul na cauda (blue-600), ciano na ponta (sky-400).
-const TAIL = 340
-const STEPS = 9
-
-// Linha do tempo, em milissegundos.
-const GATHER = 1500
-const BURST = 1700
-const REVEAL = 1800
-const LAND = 2550
-const END = 3300
 
 const clamp = (value: number) => Math.min(1, Math.max(0, value))
 const progress = (time: number, from: number, to: number) => clamp((time - from) / (to - from))
-const easeSoft = (t: number) => (1 - Math.cos(Math.PI * t)) / 2
 const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
+const easeSoft = (t: number) => (1 - Math.cos(Math.PI * t)) / 2
+
+// Luzes do fundo: tempo, posição na tela (0 a 1), tamanho e intensidade.
+// Apagam antes de o logotipo se formar: ele aparece sobre um fundo liso.
+const moods = [
+    [[0, 0.5, 0.5, 0.3, 0], [700, 0.45, 0.4, 0.5, 0.45], [2200, 0.75, 0.5, 1, 0.8], [3600, 0.25, 0.8, 1, 0.6], [4700, 0.6, 0.5, 0.9, 0.45], [5600, 0.5, 0.5, 0.8, 0]],
+    [[0, 0.9, 1, 0.6, 0], [2000, 0.9, 0.9, 0.8, 0], [3000, 0.2, 0.1, 1, 0.5], [4200, 0.9, 0.2, 1, 0.5], [5400, 0.6, 0.5, 0.9, 0]],
+]
 
 // Roda antes da primeira pintura: só na página inicial, uma vez por aba, e nunca com "reduzir movimento".
 // Se a página não carregar o restante do código, a abertura é retirada sozinha.
@@ -47,6 +46,7 @@ export default function Intro() {
         const surface = canvas.current
         const mark = logo.current
         const backdrop = background.current
+        const lights = Array.from(backdrop.children) as HTMLElement[]
         const outlines = Array.from(mark.querySelectorAll<SVGPathElement>("[data-outline]"))
         const fill = mark.querySelector<SVGGElement>("[data-fill]")!
 
@@ -55,43 +55,27 @@ export default function Intro() {
         const ratio = Math.min(window.devicePixelRatio || 1, 2)
         surface.width = width * ratio
         surface.height = height * ratio
-        context.scale(ratio, ratio)
-        context.lineCap = "round"
-        context.lineJoin = "round"
-
-        const size = Math.min(width * 0.85, height * 0.6, 420)
-        const scale = size / SIZE
-        const left = (width - size) / 2
-        const top = (height - size) / 2
+        const scene = createScene(context, width, height, ratio, outlines.flatMap((outline) => {
+            const total = outline.getTotalLength()
+            return Array.from({ length: SEGMENTS }, (_, segment) => Array.from({ length: 25 }, (_, step): [number, number] => {
+                const point = outline.getPointAtLength(((segment + step / 24) / SEGMENTS) * total)
+                return [point.x / SIZE, point.y / SIZE]
+            }))
+        }))
+        const { size, left, top } = scene
         mark.style.width = mark.style.height = `${size}px`
 
-        // Cada faixa vem de fora, em curva, e termina em um ponto sorteado dentro do logotipo.
-        const shapes = pieces.map((piece) => new Path2D(piece))
-        const probe = document.createElement("canvas").getContext("2d")!
-        const reach = Math.hypot(width, height) / 2
-        const total = width < 768 ? 170 : 320
-        const ribbons = Array.from({ length: total }, (_, index) => {
-            let x = 0
-            let y = 0
-            do {
-                x = 41 + Math.random() * 75
-                y = 28 + Math.random() * 100
-            } while (!shapes.some((shape) => probe.isPointInPath(shape, x, y)))
-            return {
-                x: (x - SIZE / 2) * scale,
-                y: (y - SIZE / 2) * scale,
-                // Ângulos distribuídos por igual, para o desenho ficar limpo e equilibrado.
-                angle: ((index + Math.random() * 0.6) / total) * Math.PI * 2,
-                distance: reach * (0.35 + Math.random() * 0.8),
-                spin: 1.7 + Math.random() * 0.5,
-                // Negativo: a faixa já está em movimento quando a tela aparece.
-                delay: Math.random() * 500 - 400,
-                exit: Math.atan2(y - SIZE / 2, x - SIZE / 2) + (Math.random() - 0.5) * 0.5,
-                push: reach * (0.45 + Math.random() * 0.5),
-                width: 1.2 + Math.random() * 1.8,
-                opacity: 0.55 + Math.random() * 0.45,
-            }
-        })
+        // O fundo começa quase preto e muda de luz e de cor a cada etapa.
+        const drawLights = (time: number) => {
+            moods.forEach((mood, index) => {
+                let step = 0
+                while (step < mood.length - 2 && time > mood[step + 1][0]) step++
+                const amount = easeSoft(progress(time, mood[step][0], mood[step + 1][0]))
+                const [x, y, scale, opacity] = [1, 2, 3, 4].map((key) => mood[step][key] + (mood[step + 1][key] - mood[step][key]) * amount)
+                lights[index].style.transform = `translate3d(${x * width}px, ${y * height}px, 0) scale(${scale})`
+                lights[index].style.opacity = String(opacity)
+            })
+        }
 
         let frame = 0
         let start = 0
@@ -107,65 +91,29 @@ export default function Intro() {
             delete root.dataset.intro
         }
 
-        const position = (ribbon: typeof ribbons[number], time: number) => {
-            const arrival = easeSoft(progress(time, ribbon.delay, GATHER))
-            const away = (1 - arrival) * ribbon.distance
-            const angle = ribbon.angle + ribbon.spin * (1 - arrival)
-            const spread = 1 - Math.pow(1 - progress(time, BURST, BURST + 1300), 2)
-            const exit = ribbon.exit - 0.7 * spread
-            return [
-                width / 2 + Math.cos(angle) * away + ribbon.x * arrival + Math.cos(exit) * ribbon.push * spread,
-                height / 2 + Math.sin(angle) * away + ribbon.y * arrival + Math.sin(exit) * ribbon.push * spread,
-            ]
-        }
-
-        const drawRibbons = (time: number) => {
-            context.clearRect(0, 0, width, height)
-            const fade = progress(time, 0, 300) * (1 - easeSoft(progress(time, BURST, BURST + 1000)))
-            for (const ribbon of ribbons) {
-                const [tailX, tailY] = position(ribbon, time - TAIL)
-                const [headX, headY] = position(ribbon, time)
-                if (Math.hypot(headX - tailX, headY - tailY) < 1) continue
-                const gradient = context.createLinearGradient(tailX, tailY, headX, headY)
-                gradient.addColorStop(0, "rgba(37, 99, 235, 0)")
-                gradient.addColorStop(0.5, "rgba(37, 99, 235, 0.75)")
-                gradient.addColorStop(1, "rgba(56, 189, 248, 1)")
-                context.globalAlpha = fade * ribbon.opacity
-                context.strokeStyle = gradient
-                context.lineWidth = ribbon.width
-                context.beginPath()
-                context.moveTo(tailX, tailY)
-                for (let step = 1; step <= STEPS; step++) {
-                    const [x, y] = position(ribbon, time - TAIL * (1 - step / STEPS))
-                    context.lineTo(x, y)
-                }
-                context.stroke()
-            }
-        }
-
         const tick = (now: number) => {
             if (!start) start = now
             const time = now - start
 
-            if (time < BURST + 1000) drawRibbons(time)
+            drawLights(time)
+            if (time < REVEAL) scene.draw(time)
             else surface.style.opacity = "0"
 
-            const drawn = easeInOut(progress(time, 650, 1550))
+            // Cada luz deixa pronto o trecho que percorreu; depois o traço engrossa e clareia até preencher a peça.
+            const drawn = progress(time, TRACE, TRACED)
+            const filled = easeSoft(progress(time, TRACED - 60, FORMED))
             outlines.forEach((outline) => {
-                outline.style.strokeDashoffset = String(1 - drawn)
-                outline.style.opacity = String(drawn > 0 ? 1 - progress(time, BURST, REVEAL + 300) : 0)
+                outline.style.strokeDasharray = `${drawn} ${1 - drawn}`
+                outline.style.strokeWidth = String(2.6 + 18 * filled)
+                outline.style.opacity = drawn > 0 ? "1" : "0"
             })
-            fill.style.opacity = String(progress(time, GATHER - 250, BURST))
+            fill.style.opacity = time >= FORMED ? "1" : "0"
 
             // Depois de formado, o logotipo voa até o lugar dele na barra.
-            const flight = easeInOut(progress(time, REVEAL - 50, LAND))
+            const flight = easeInOut(progress(time, REVEAL, LAND))
             const target = document.querySelector("header img")?.getBoundingClientRect()
-            const pulse = 1 + 0.05 * Math.sin(Math.PI * progress(time, GATHER, REVEAL))
-            const endScale = target ? target.width / size : 0
-            const currentScale = pulse + (endScale - pulse) * flight
-            const x = left - ((pulse - 1) * size) / 2
-            const y = top - ((pulse - 1) * size) / 2
-            mark.style.transform = `translate(${x + ((target?.left ?? left) - x) * flight}px, ${y + ((target?.top ?? top) - y) * flight}px) scale(${currentScale})`
+            const currentScale = 1 + ((target ? target.width / size : 0) - 1) * flight
+            mark.style.transform = `translate(${left + ((target?.left ?? left) - left) * flight}px, ${top + ((target?.top ?? top) - top) * flight}px) scale(${currentScale})`
             backdrop.style.opacity = String(1 - easeInOut(progress(time, REVEAL, LAND)))
 
             if (time >= REVEAL && root.dataset.intro === "play") root.dataset.intro = "reveal"
@@ -179,7 +127,7 @@ export default function Intro() {
             if (skipped || !start) return
             skipped = true
             const elapsed = performance.now() - start
-            if (elapsed < REVEAL - 50) start -= REVEAL - 50 - elapsed
+            if (elapsed < REVEAL) start -= REVEAL - elapsed
         }
         const events = ["pointerdown", "keydown", "wheel", "touchmove"]
         events.forEach((event) => window.addEventListener(event, skip, { passive: true }))
@@ -195,20 +143,19 @@ export default function Intro() {
 
     return (
         <div aria-hidden="true" className="intro">
-            <div ref={background} className="intro-background" />
-            <canvas ref={canvas} className="absolute inset-0 h-full w-full" />
+            <div ref={background} className="intro-background">
+                <div />
+                <div />
+            </div>
+            <canvas ref={canvas} className="absolute inset-0 h-full w-full mix-blend-screen" />
             <svg ref={logo} viewBox={`0 0 ${SIZE} ${SIZE}`} className="absolute left-0 top-0 origin-top-left overflow-visible will-change-transform">
-                <defs>
-                    <linearGradient id="intro-gradient" gradientUnits="userSpaceOnUse" x1="41" y1="0" x2="116" y2="0">
-                        <stop stopColor="#2563eb" />
-                        <stop offset="1" stopColor="#38bdf8" />
-                    </linearGradient>
-                </defs>
                 <g data-fill fill="#fff" opacity="0">
                     {pieces.map((piece) => <path key={piece} d={piece} />)}
                 </g>
-                {pieces.map((piece) => <path key={piece} data-outline d={piece} pathLength={1} fill="none" stroke="url(#intro-gradient)" strokeWidth="0.9" strokeDasharray="1" strokeDashoffset="1" opacity="0" />)}
+                {pieces.map((piece, index) => <clipPath key={piece} id={`intro-piece-${index}`}><path d={piece} /></clipPath>)}
+                {pieces.map((piece, index) => <path key={piece} data-outline d={piece} pathLength={SEGMENTS} clipPath={`url(#intro-piece-${index})`} fill="none" stroke="#fff" opacity="0" />)}
             </svg>
+            <span className="intro-skip">Toque para pular</span>
         </div>
     )
 }
