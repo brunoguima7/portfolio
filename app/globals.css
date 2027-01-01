@@ -41,3 +41,49 @@ a:focus-visible, button:focus-visible {
   outline: 2px solid #67e8f9;
   outline-offset: 5px;
 }
+
+/* Abertura do site. Só aparece quando o script do layout marca a página. */
+.intro {
+  display: none;
+}
+
+html[data-intro] .intro {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+}
+
+html[data-intro="reveal"] .intro, html[data-intro="landed"] .intro {
+  pointer-events: none;
+}
+
+.intro-background {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(0, 0, 20) 0%, rgb(1, 3, 40) 60%, rgb(2, 10, 80) 100%);
+}
+
+/* O logotipo da barra só aparece quando o da abertura pousa no lugar dele. */
+html[data-intro="wait"] header img, html[data-intro="play"] header img, html[data-intro="reveal"] header img {
+  opacity: 0;
+}
+
+html[data-intro="landed"] .intro svg {
+  opacity: 0;
+}
+
+html[data-intro="wait"] .intro-item, html[data-intro="play"] .intro-item {
+  opacity: 0;
+}
+
+html[data-intro="reveal"] .intro-item, html[data-intro="landed"] .intro-item {
+  animation: intro-rise 0.8s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 80ms);
+}
+
+@keyframes intro-rise {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: none; }
+}

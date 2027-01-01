@@ -68,7 +68,7 @@ export function Hero() {
     return (
         <section className="mx-auto grid max-w-6xl items-center gap-12 px-6 pb-20 pt-32 md:px-10 md:pb-28 md:pt-44 lg:grid-cols-[1fr_280px]">
             <div>
-                <div className="mb-8 flex items-center gap-4 lg:hidden">
+                <div className="intro-item mb-8 flex items-center gap-4 lg:hidden">
                     <Image className="h-24 w-24 shrink-0 rounded-full border-2 border-cyan-300/60 object-cover object-center p-1" src="/images/pfp.jpg" width={96} height={96} alt="Bruno Guimarães" priority unoptimized />
                     <div className="min-w-0">
                         <p className="text-lg leading-snug text-white">Bruno Guimarães</p>
@@ -76,20 +76,20 @@ export function Hero() {
                         <p className="mt-2 text-xs text-blue-200">São Paulo, Brasil</p>
                     </div>
                 </div>
-                <p className="mb-6 hidden text-sm text-cyan-300 lg:block">Bruno Guimarães / Desenvolvedor Full Stack</p>
-                <h1 className="max-w-4xl text-4xl leading-tight tracking-tight md:text-5xl lg:text-6xl">Sistemas e automações para <span className="text-cyan-300">melhorar operações.</span></h1>
-                <p className="mt-7 max-w-2xl text-base leading-relaxed text-blue-100 md:text-lg">Conecto desenvolvimento de software, dados e visão de negócio para criar soluções que simplificam rotinas, automatizam processos e apoiam decisões. Trabalho com React, Next.js, Node.js e Python.</p>
-                <div className="mt-9 flex flex-wrap gap-4">
+                <p className="intro-item mb-6 hidden text-sm text-cyan-300 lg:block">Bruno Guimarães / Desenvolvedor Full Stack</p>
+                <h1 className="intro-item max-w-4xl [--i:1] text-4xl leading-tight tracking-tight md:text-5xl lg:text-6xl">Sistemas e automações para <span className="text-cyan-300">melhorar operações.</span></h1>
+                <p className="intro-item mt-7 max-w-2xl text-base [--i:2] leading-relaxed text-blue-100 md:text-lg">Conecto desenvolvimento de software, dados e visão de negócio para criar soluções que simplificam rotinas, automatizam processos e apoiam decisões. Trabalho com React, Next.js, Node.js e Python.</p>
+                <div className="intro-item mt-9 flex flex-wrap gap-4 [--i:3]">
                     <Link href="#portfolio" className="button-gradient rounded-xl px-5 py-3 text-sm transition-transform duration-300 hover:scale-105">Conheça minha atuação →</Link>
                     <a href="/Bruno_Guimaraes_Curriculo.pdf" download="Bruno_Guimaraes_Curriculo.pdf" className="rounded-xl border border-blue-400/50 px-5 py-3 text-sm transition hover:bg-blue-900/50">Baixar currículo ↓</a>
                 </div>
-                <div className="mt-7 flex flex-wrap gap-x-6 gap-y-3 text-sm text-blue-200">
+                <div className="intro-item mt-7 flex flex-wrap gap-x-6 gap-y-3 text-sm text-blue-200 [--i:4]">
                     <Link href="https://www.linkedin.com/in/bruno-guimaraes77/" target="_blank" rel="noopener noreferrer" className="hover:text-white">LinkedIn ↗</Link>
                     <Link href="https://github.com/brunoguima7" target="_blank" rel="noopener noreferrer" className="hover:text-white">GitHub ↗</Link>
                     <Link href="/contact" className="hover:text-white">Contato →</Link>
                 </div>
             </div>
-            <div className="hidden lg:block">
+            <div className="intro-item hidden [--i:3] lg:block">
                 <Image className="rounded-3xl border border-blue-400/30" src="/images/pfp.jpg" width={280} height={280} alt="Bruno Guimarães" priority unoptimized />
                 <p className="mt-5 text-sm text-blue-200">São Paulo, Brasil</p>
                 <p className="mt-2 text-xs leading-relaxed text-blue-300">Desenvolvimento · Automação · Processos</p>
