@@ -66,7 +66,7 @@ const skills = [
 ]
 export function Hero() {
     return (
-        <section data-scene="inicio" className="mx-auto grid max-w-6xl items-center gap-12 px-6 pb-20 pt-32 md:px-10 md:pb-28 md:pt-44 lg:grid-cols-[1fr_280px]">
+        <section id="inicio" data-scene="inicio" className="scroll-mt-24 mx-auto grid max-w-6xl items-center gap-12 px-6 pb-20 pt-32 md:px-10 md:pb-28 md:pt-44 lg:grid-cols-[1fr_280px]">
             <div>
                 <div className="intro-item mb-8 flex items-center gap-4 lg:hidden">
                     <Image className="h-24 w-24 shrink-0 rounded-full border-2 border-cyan-300/60 object-cover object-center p-1" src="/images/pfp.jpg" width={96} height={96} alt="Bruno Guimarães" priority unoptimized />

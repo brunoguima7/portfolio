@@ -8,7 +8,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion"
 import MenuIcon from "./icons/menuicon"
 
 const links = [
-    { id: "atuacao", label: "Atuação" },
+    { id: "inicio", label: "Início" },
     { id: "portfolio", label: "Experiência" },
     { id: "about", label: "Sobre mim" },
 ]
@@ -28,12 +28,14 @@ export default function Navbar() {
     // Marca no menu a seção que está no meio da tela.
     useEffect(() => {
         setActiveSection(null)
+        const visible = new Set<string>()
         const observer = new IntersectionObserver((entries) => {
-            entries.forEach(({ target, isIntersecting }) => {
-                setActiveSection((current) => isIntersecting ? target.id : current === target.id ? null : current)
-            })
+            entries.forEach(({ target, isIntersecting }) => isIntersecting ? visible.add(target.id) : visible.delete(target.id))
+            // "O que faço" vem logo abaixo da abertura e conta como início.
+            const current = Array.from(visible).pop() ?? null
+            setActiveSection(current === "atuacao" ? "inicio" : current)
         }, { rootMargin: "-45% 0px -50% 0px" })
-        links.forEach(({ id }) => {
+        ;["atuacao", ...links.map(({ id }) => id)].forEach((id) => {
             const section = document.getElementById(id)
             if (section) observer.observe(section)
         })
