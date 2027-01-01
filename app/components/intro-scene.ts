@@ -320,6 +320,24 @@ export function createScene(context: CanvasRenderingContext2D, width: number, he
         size,
         left: middle[0] - size / 2,
         top: middle[1] - size / 2,
+        // Centro das luzes acesas na tela, suavizado em uma janela curta; "spread" diz o quanto elas estão espalhadas.
+        glow(time: number) {
+            focus = camera(time)
+            const heads: Point[] = []
+            for (let moment = time - 160; moment <= time + 160; moment += 40) {
+                const inside = Math.max(160, Math.min(TRACE, moment))
+                comets.forEach((comet) => {
+                    if (inside < comet.start || inside >= comet.end) return
+                    const [u, v] = comet.points[Math.round(position(comet, inside) * (comet.points.length - 1))]
+                    heads.push(project(u, v))
+                })
+            }
+            if (!heads.length) return { x: middle[0], y: middle[1], spread: 0 }
+            const x = heads.reduce((sum, head) => sum + head[0], 0) / heads.length
+            const y = heads.reduce((sum, head) => sum + head[1], 0) / heads.length
+            const spread = heads.reduce((sum, head) => sum + Math.hypot(head[0] - x, head[1] - y), 0) / heads.length
+            return { x, y, spread: spread / Math.max(width, height) }
+        },
         draw(time: number) {
             focus = camera(time)
             whiteness = easeSoft(progress(time, SPIN + 150, TRACE))

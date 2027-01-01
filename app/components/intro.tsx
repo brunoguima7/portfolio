@@ -17,13 +17,6 @@ const progress = (time: number, from: number, to: number) => clamp((time - from)
 const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
 const easeSoft = (t: number) => (1 - Math.cos(Math.PI * t)) / 2
 
-// Luzes do fundo: tempo, posição na tela (0 a 1), tamanho e intensidade.
-// Apagam antes de o logotipo se formar: ele aparece sobre um fundo liso.
-const moods = [
-    [[0, 0.5, 0.5, 0.3, 0], [700, 0.45, 0.4, 0.5, 0.45], [2200, 0.75, 0.5, 1, 0.8], [3600, 0.25, 0.8, 1, 0.6], [4700, 0.6, 0.5, 0.9, 0.45], [5600, 0.5, 0.5, 0.8, 0]],
-    [[0, 0.9, 1, 0.6, 0], [2000, 0.9, 0.9, 0.8, 0], [3000, 0.2, 0.1, 1, 0.5], [4200, 0.9, 0.2, 1, 0.5], [5400, 0.6, 0.5, 0.9, 0]],
-]
-
 // Roda antes da primeira pintura: só na página inicial, uma vez por aba, e nunca com "reduzir movimento".
 // Se a página não carregar o restante do código, a abertura é retirada sozinha.
 export const introScript = `try{var d=document.documentElement;if(location.pathname==="/"&&!location.hash&&!sessionStorage.getItem("intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){d.dataset.intro="wait";setTimeout(function(){if(d.dataset.intro==="wait")delete d.dataset.intro},4000)}}catch(e){}`
@@ -46,7 +39,7 @@ export default function Intro() {
         const surface = canvas.current
         const mark = logo.current
         const backdrop = background.current
-        const lights = Array.from(backdrop.children) as HTMLElement[]
+        const light = backdrop.firstElementChild as HTMLElement
         const outlines = Array.from(mark.querySelectorAll<SVGPathElement>("[data-outline]"))
         const fill = mark.querySelector<SVGGElement>("[data-fill]")!
 
@@ -65,16 +58,12 @@ export default function Intro() {
         const { size, left, top } = scene
         mark.style.width = mark.style.height = `${size}px`
 
-        // O fundo começa quase preto e muda de luz e de cor a cada etapa.
-        const drawLights = (time: number) => {
-            moods.forEach((mood, index) => {
-                let step = 0
-                while (step < mood.length - 2 && time > mood[step + 1][0]) step++
-                const amount = easeSoft(progress(time, mood[step][0], mood[step + 1][0]))
-                const [x, y, scale, opacity] = [1, 2, 3, 4].map((key) => mood[step][key] + (mood[step + 1][key] - mood[step][key]) * amount)
-                lights[index].style.transform = `translate3d(${x * width}px, ${y * height}px, 0) scale(${scale})`
-                lights[index].style.opacity = String(opacity)
-            })
+        // A luz do fundo nasce dos traços: fica atrás deles, abre quando se espalham e apaga antes do logotipo.
+        const drawLight = (time: number) => {
+            const { x, y, spread } = scene.glow(time)
+            const strength = (0.35 + 0.65 * easeSoft(progress(time, 200, 2200))) * progress(time, 100, 500) * (1 - easeSoft(progress(time, TRACE - 850, TRACE - 250)))
+            light.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${0.45 + 2 * spread})`
+            light.style.opacity = String(strength)
         }
 
         let frame = 0
@@ -95,7 +84,7 @@ export default function Intro() {
             if (!start) start = now
             const time = now - start
 
-            drawLights(time)
+            drawLight(time)
             if (time < REVEAL) scene.draw(time)
             else surface.style.opacity = "0"
 
@@ -144,7 +133,6 @@ export default function Intro() {
     return (
         <div aria-hidden="true" className="intro">
             <div ref={background} className="intro-background">
-                <div />
                 <div />
             </div>
             <canvas ref={canvas} className="absolute inset-0 h-full w-full mix-blend-screen" />
